@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Nadheem Muhammad A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #efe1c6;
+      --cream-soft: #e3d6be;
+      --muted: #cfc4b4;
+      --crimson: #c2493f;
+      --crimson-dim: rgba(194, 73, 63, 0.42);
+      --crimson-faint: rgba(194, 73, 63, 0.14);
+      --bg-base: #231112;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--cream);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Dark relevant warm burgundy-mahogany shade (not plain black) */
+    body {
+      overflow-x: clip;
+      -webkit-tap-highlight-color: rgba(194, 73, 63, 0.25);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(176, 54, 45, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 86% 32%, rgba(132, 38, 32, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 50% 84%, rgba(116, 34, 29, 0.28) 0%, transparent 54%),
+        linear-gradient(180deg, #271314 0%, #1d0e0f 52%, #2a1416 100%);
+      background-attachment: fixed;
+    }
+
+    .page {
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* ---------------- TOPBAR & NAV ---------------- */
+    .topbar {
+      position: relative;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream-soft);
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .topbar-line {
+      flex: 1;
+      min-width: 24px;
+      height: 1px;
+      background: var(--crimson-dim);
+    }
+
+    .topnav {
+      position: relative;
+      z-index: 101;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topnav a {
+      color: var(--cream-soft);
+      text-decoration: none;
+      font-size: 0.71rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      touch-action: manipulation;
+    }
+
+    .topnav a:hover,
+    .topnav a.active {
+      color: var(--cream);
+      border-color: var(--crimson);
+      background: rgba(194, 73, 63, 0.18);
+    }
+
+    .topnav a.active {
+      font-weight: 700;
+    }
+
+    /* ---------------- SHARED TYPOGRAPHY & PANELS ---------------- */
+    .display-font {
+      font-family: "Anton", "Barlow Condensed", Impact, sans-serif;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-weight: 400;
+      line-height: 0.94;
+      color: var(--cream);
+    }
+
+    .section-heading {
+      font-family: "Anton", "Barlow Condensed", Impact, sans-serif;
+      font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin: 0;
+      line-height: 1;
+    }
+
+    .accent-bar {
+      width: 34px;
+      height: 2px;
+      background: var(--crimson);
+      margin-top: 12px;
+      margin-bottom: 24px;
+    }
+
+    .glass-panel {
+      background: rgba(38, 17, 19, 0.45);
+      border: 1px solid var(--crimson-dim);
+    }
+
+    /* ---------------- SECTION 1: PROJECTS HERO HEADER ---------------- */
+    .projects-hero {
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 28px;
+      align-items: end;
+      border-radius: 14px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .projects-title {
+      margin: 0 0 16px;
+      font-size: clamp(3.4rem, 8.8vw, 7.6rem);
+      line-height: 0.88;
+      letter-spacing: 0.015em;
+    }
+
+    .projects-subtext {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: var(--cream-soft);
+      max-width: 720px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .hero-metric-box {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: rgba(34, 15, 16, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-metric-num {
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--cream);
+      letter-spacing: 0.03em;
+    }
+
+    .hero-metric-label {
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------------- SECTION 2: ALL PROJECTS SHOWCASE ---------------- */
+    .showcase-panel {
+      padding: 32px;
+      border-radius: 14px;
+    }
+
+    .showcase-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .showcase-note {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--crimson-dim);
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: var(--cream-soft);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--crimson);
+      background: rgba(194, 73, 63, 0.22);
+      color: var(--cream);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 12px;
+      padding: 22px;
+      background: rgba(28, 13, 14, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .project-card:hover,
+    .project-card:active {
+      border-color: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    .pipeline-step {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 10px;
+      padding: 20px 18px;
+      background: rgba(28, 13, 14, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .pipeline-step:hover,
+    .pipeline-step:active {
+      border-color: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    .project-thumb {
+      aspect-ratio: 16 / 8.5;
+      border: 1px solid var(--crimson-dim);
+      border-radius: 8px;
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(36, 15, 16, 0.85), rgba(20, 10, 11, 0.92));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .mock-pill {
+      font-size: 0.6rem;
+      padding: 3px 8px;
+      border: 1px solid var(--crimson-dim);
+      color: var(--cream);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(194, 73, 63, 0.2);
+    }
+
+    .mock-metric {
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-size: 1.9rem;
+      line-height: 1;
+      color: var(--cream);
+      letter-spacing: 0.03em;
+    }
+
+    .mock-param-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .project-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-num {
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-size: 1.35rem;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+    }
+
+    .project-domain {
+      font-size: 0.68rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--cream);
+      line-height: 1.25;
+    }
+
+    .project-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.62;
+      color: var(--cream-soft);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(194, 73, 63, 0.22);
+    }
+
+    .project-tag {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--crimson-dim);
+      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    /* ---------------- SECTION 3: ENGINEERING PIPELINE ---------------- */
+    .pipeline-panel {
+      padding: 32px;
+      border-radius: 14px;
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .pipeline-num {
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-size: 1.55rem;
+      color: var(--crimson);
+      line-height: 1;
+    }
+
+    .pipeline-title {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .pipeline-desc {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ---------------- SECTION 4: HARDWARE & SOFTWARE STACK BENTO ---------------- */
+    .stack-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .stack-card {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 14px;
+      padding: 32px;
+      background: rgba(38, 17, 19, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stack-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stack-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(194, 73, 63, 0.22);
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--cream-soft);
+    }
+
+    .stack-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .stack-badge {
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ---------------- FOOTER ---------------- */
+    .site-footer {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 14px;
+      padding: 28px 32px;
+      background: rgba(38, 17, 19, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .site-footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .footer-col-title {
+      margin: 0 0 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .footer-lead {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--cream-soft);
+      max-width: 440px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--cream-soft);
+    }
+
+    .footer-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--cream);
+      text-decoration: underline;
+    }
+
+    .site-footer-bottom {
+      border-top: 1px solid rgba(194, 73, 63, 0.22);
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .back-top-link {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+    }
+
+    .back-top-link:hover {
+      color: var(--crimson);
+    }
+
+    @media (max-width: 1040px) {
+      .projects-hero,
+      .projects-grid,
+      .pipeline-grid,
+      .stack-bento,
+      .site-footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        padding: 16px 14px 16px;
+        gap: 28px;
+      }
+      .projects-hero,
+      .showcase-panel,
+      .pipeline-panel,
+      .stack-card,
+      .site-footer {
+        padding: 20px;
+      }
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+      .stack-list li {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar" id="top">
+      <a class="topbar-brand" href="index.html">NADHEEM MUHAMMAD A</a>
+      <span class="topbar-line"></span>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="index.html#capabilities">Capabilities</a>
+        <a href="index.html#experience">Experience</a>
+        <a class="active" href="projects.html">Projects</a>
+        <a href="index.html#certificates">Certificates</a>
+        <a href="#footer-end">Contact</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: TITLE & SUBTEXT -->
+    <section class="glass-panel projects-hero">
+      <div>
+        <div class="hero-kicker">BIOMEDICAL &middot; IOT &middot; SIGNAL PROCESSING &middot; 3D</div>
+        <h1 class="display-font projects-title">PROJECTS</h1>
+        <p class="projects-subtext">
+          A complete engineering showcase of biomedical instrumentation prototypes, ESP32 cloud-connected health monitoring devices, structured ECG parameter extraction workflows, and deep-learning arrhythmia classification systems.
+        </p>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="hero-metric-box">
+          <span class="hero-metric-num">04</span>
+          <span class="hero-metric-label">Core Engineering Builds</span>
+        </div>
+        <div class="hero-metric-box">
+          <span class="hero-metric-num">03</span>
+          <span class="hero-metric-label">Hardware &amp; AI Domains</span>
+        </div>
+        <div class="hero-metric-box">
+          <span class="hero-metric-num">ESP32</span>
+          <span class="hero-metric-label">Cloud IoT Telemetry</span>
+        </div>
+        <div class="hero-metric-box">
+          <span class="hero-metric-num">CNN-LSTM</span>
+          <span class="hero-metric-label">ECG Deep Learning</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DETAILED SHOWCASE OF ALL 4 PROJECTS -->
+    <section class="glass-panel showcase-panel" id="all-projects">
+      <div class="showcase-header">
+        <div>
+          <h2 class="section-heading">ALL BIOMEDICAL &amp; ENGINEERING PROJECTS</h2>
+          <div class="accent-bar" style="margin-bottom: 0;"></div>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all">All (4)</button>
+          <button class="filter-btn" type="button" data-filter="hardware">IoT &amp; Hardware</button>
+          <button class="filter-btn" type="button" data-filter="ecg">ECG &amp; Deep Learning</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card" id="project-1" data-category="hardware">
+          <div class="project-thumb">
+            <div class="mock-top">
+              <span>ESP32 CLOUD TELEMETRY</span>
+              <span class="mock-pill">REAL-TIME IOT</span>
+            </div>
+            <div class="mock-metric">36.8&deg;C &middot; BODY TEMP</div>
+            <svg width="100%" height="44" viewBox="0 0 300 44" fill="none" aria-hidden="true">
+              <path d="M0 32 L45 26 L90 29 L135 19 L185 21 L240 12 L300 14" stroke="#c2493f" stroke-width="2.4" />
+              <path d="M0 32 L45 26 L90 29 L135 19 L185 21 L240 12 L300 14 L300 44 L0 44 Z" fill="rgba(194, 73, 63, 0.18)" />
+            </svg>
+          </div>
+
+          <div class="project-meta-row">
+            <span class="project-num">01</span>
+            <span class="project-domain">IOT / ESP32 / CLOUD HEALTH</span>
+          </div>
+          <h3 class="project-title">IoT Based Smart Thermometer</h3>
+          <p class="project-desc">
+            Designed and implemented an IoT-based smart thermometer capable of remotely monitoring and displaying real-time body temperature data through cloud integration. Built with hands-on sensor interfacing, reliable wireless data transmission via ESP32, and IoT platforms tailored for continuous health monitoring applications.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">ESP32</span>
+            <span class="project-tag">Sensor Interfacing</span>
+            <span class="project-tag">Cloud Integration</span>
+            <span class="project-tag">Health Monitoring</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card" id="project-2" data-category="hardware">
+          <div class="project-thumb">
+            <div class="mock-top">
+              <span>EMERGENCY RESPIRATORY SUPPORT</span>
+              <span class="mock-pill">PROTOTYPE</span>
+            </div>
+            <div class="mock-metric">AIRFLOW CONTROL UNIT</div>
+            <svg width="100%" height="44" viewBox="0 0 300 44" fill="none" aria-hidden="true">
+              <path d="M0 34 Q36 6 72 34 T144 34 T216 34 T300 34" stroke="#efe1c6" stroke-width="2" opacity="0.85" />
+            </svg>
+          </div>
+
+          <div class="project-meta-row">
+            <span class="project-num">02</span>
+            <span class="project-domain">BIOMEDICAL INSTRUMENTATION / EMBEDDED</span>
+          </div>
+          <h3 class="project-title">Low Cost Portable Ventilator</h3>
+          <p class="project-desc">
+            Developed a functional prototype of a low-cost portable ventilator aimed at providing emergency respiratory support in resource-limited settings. Combines biomedical instrumentation principles, regulated airflow control mechanisms, and embedded system programming with a strong focus on affordability and field portability.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Biomedical Instrumentation</span>
+            <span class="project-tag">Airflow Control</span>
+            <span class="project-tag">Embedded C</span>
+            <span class="project-tag">Portable Design</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card" id="project-3" data-category="ecg">
+          <div class="project-thumb">
+            <div class="mock-top">
+              <span>ELECTROCARDIOGRAM FEATURE LOGGER</span>
+              <span class="mock-pill">EXCEL EXPORT</span>
+            </div>
+            <div class="mock-param-row">
+              <span class="mock-pill">HEART RATE</span>
+              <span class="mock-pill">RR INTERVAL</span>
+              <span class="mock-pill">PR INTERVAL</span>
+              <span class="mock-pill">QRS DURATION</span>
+              <span class="mock-pill">QT INTERVAL</span>
+            </div>
+            <svg width="100%" height="36" viewBox="0 0 300 36" fill="none" aria-hidden="true">
+              <path d="M0 22 H44 L54 16 L64 22 H88 L96 29 L106 4 L116 32 L124 22 H164 L176 15 L188 22 H300" stroke="#c2493f" stroke-width="2.2" />
+            </svg>
+          </div>
+
+          <div class="project-meta-row">
+            <span class="project-num">03</span>
+            <span class="project-domain">SIGNAL ANALYSIS / EXCEL DATA LOGGING</span>
+          </div>
+          <h3 class="project-title">ECG Parameter Extraction &amp; Data Logging in Excel</h3>
+          <p class="project-desc">
+            Extracts essential diagnostic features from electrocardiogram (ECG) signals&mdash;including heart rate, RR interval, PR interval, QRS duration, and QT interval&mdash;and structures them into automated Excel logs to assist in assessing cardiac function and detecting rhythm abnormalities.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">ECG Signal Processing</span>
+            <span class="project-tag">RR / PR / QRS / QT</span>
+            <span class="project-tag">Excel Logging</span>
+            <span class="project-tag">Cardiac Assessment</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card" id="project-4" data-category="ecg">
+          <div class="project-thumb">
+            <div class="mock-top">
+              <span>ADAPTIVE WAVELET + CNN-LSTM</span>
+              <span class="mock-pill">ARRHYTHMIA AI</span>
+            </div>
+            <div class="mock-metric">DENOISE &rarr; R-PEAK &rarr; CLASSIFY</div>
+            <svg width="100%" height="40" viewBox="0 0 300 40" fill="none" aria-hidden="true">
+              <path d="M0 24 H34 L43 7 L53 33 L62 24 H116 L125 6 L135 34 L144 24 H204 L213 8 L223 32 L232 24 H300" stroke="#efe1c6" stroke-width="1.8" />
+              <circle cx="43" cy="7" r="3.5" fill="#c2493f" />
+              <circle cx="125" cy="6" r="3.5" fill="#c2493f" />
+              <circle cx="213" cy="8" r="3.5" fill="#c2493f" />
+            </svg>
+          </div>
+
+          <div class="project-meta-row">
+            <span class="project-num">04</span>
+            <span class="project-domain">DEEP LEARNING / WAVELET / ECG</span>
+          </div>
+          <h3 class="project-title">Adaptive Wavelet&ndash;Deep Learning Framework for ECG Denoising, R-Peak Detection &amp; Arrhythmia Classification</h3>
+          <p class="project-desc">
+            End-to-end ECG analysis pipeline that collects raw ECG signals, applies an adaptive wavelet transform to remove noise and artifacts, detects R-peaks to segment individual heartbeats, and feeds segmented beats into a CNN-LSTM deep learning model to classify normal vs. abnormal rhythms and identify specific arrhythmia types.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Adaptive Wavelet</span>
+            <span class="project-tag">R-Peak Detection</span>
+            <span class="project-tag">CNN-LSTM</span>
+            <span class="project-tag">Arrhythmia Classification</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ENGINEERING PIPELINE -->
+    <section class="glass-panel pipeline-panel">
+      <h2 class="section-heading">ENGINEERING &amp; DIAGNOSTIC PIPELINE</h2>
+      <div class="accent-bar"></div>
+
+      <div class="pipeline-grid">
+        <article class="pipeline-step">
+          <span class="pipeline-num">01</span>
+          <h3 class="pipeline-title">Signal &amp; Sensor Acquisition</h3>
+          <p class="pipeline-desc">Interfacing temperature probes, respiratory airflow sensors, and raw ECG electrodes with ESP32 and Arduino microcontrollers.</p>
+        </article>
+
+        <article class="pipeline-step">
+          <span class="pipeline-num">02</span>
+          <h3 class="pipeline-title">Conditioning &amp; Control</h3>
+          <p class="pipeline-desc">Removing baseline drift and motion artifacts via adaptive wavelet transforms while regulating mechanical airflow cycles.</p>
+        </article>
+
+        <article class="pipeline-step">
+          <span class="pipeline-num">03</span>
+          <h3 class="pipeline-title">Feature &amp; AI Modeling</h3>
+          <p class="pipeline-desc">Detecting R-peaks, measuring RR/PR/QRS/QT intervals, and running CNN-LSTM classification alongside 3D CAD implant models.</p>
+        </article>
+
+        <article class="pipeline-step">
+          <span class="pipeline-num">04</span>
+          <h3 class="pipeline-title">Clinical Output &amp; Logging</h3>
+          <p class="pipeline-desc">Delivering actionable outputs through cloud IoT monitoring, structured Excel logs, and portable emergency hardware.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HARDWARE & SOFTWARE STACK BENTO -->
+    <section class="stack-bento">
+      <article class="stack-card">
+        <div>
+          <h2 class="section-heading">HARDWARE &amp; CLINICAL LABS</h2>
+          <div class="accent-bar" style="margin-bottom: 0;"></div>
+        </div>
+        <ul class="stack-list">
+          <li>
+            <span><strong>3D Design &amp; Printing</strong> &mdash; Anatomical index finger implant model at MEDSBY Healthcare</span>
+            <span class="stack-badge">Implant Trainee</span>
+          </li>
+          <li>
+            <span><strong>ESP32 &amp; Arduino Testing</strong> &mdash; Wireless health telemetry and embedded prototyping</span>
+            <span class="stack-badge">Dr. N.G.P. iTECH</span>
+          </li>
+          <li>
+            <span><strong>Biomedical Instrumentation</strong> &mdash; Portable ventilator airflow control and clinical device workflows</span>
+            <span class="stack-badge">KMCH &amp; BRJ/MAK</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="stack-card">
+        <div>
+          <h2 class="section-heading">SOFTWARE &amp; ANALYTICS</h2>
+          <div class="accent-bar" style="margin-bottom: 0;"></div>
+        </div>
+        <ul class="stack-list">
+          <li>
+            <span><strong>Python &amp; Biopython</strong> &mdash; Certified computational biology &amp; signal workflows</span>
+            <span class="stack-badge">IIT Bombay</span>
+          </li>
+          <li>
+            <span><strong>Deep Learning &amp; Wavelets</strong> &mdash; CNN-LSTM heartbeat classification and ECG denoising</span>
+            <span class="stack-badge">Signal AI</span>
+          </li>
+          <li>
+            <span><strong>Web &amp; Data Logging</strong> &mdash; HTML, CSS, JavaScript, and automated Excel ECG parameter logs</span>
+            <span class="stack-badge">Frontend &amp; Data</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="footer-end">
+      <div class="site-footer-grid">
+        <div>
+          <h3 class="footer-col-title">Let's Collaborate</h3>
+          <p class="footer-lead">
+            Open to biomedical engineering internships, 3D healthcare modeling, IoT health device prototyping, and collaborative research projects.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Contact Details</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:nadheem956@gmail.com">nadheem956@gmail.com</a></li>
+            <li><a href="tel:+918838095927">+91 8838095927</a></li>
+            <li><a href="https://www.linkedin.com/in/nadheem-muhammad" target="_blank" rel="noreferrer">linkedin.com/in/nadheem-muhammad</a></li>
+            <li>Singanallur, Coimbatore &ndash; 641005</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="index.html#capabilities">Capabilities</a></li>
+            <li><a href="index.html#experience">Experience &amp; Education</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#certificates">Certificates &amp; Skills</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <span>&copy; 2026 Nadheem Muhammad A &mdash; Biomedical Engineer Portfolio</span>
+        <a class="back-top-link" href="#top">Back to Top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll(".filter-btn"));
+      const cards = Array.from(document.querySelectorAll(".project-card"));
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          buttons.forEach((b) => b.classList.toggle("active", b === btn));
+          cards.forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("is-hidden", !match);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

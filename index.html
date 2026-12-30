@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nadheem Muhammad A — Biomedical Engineer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #efe1c6;
+      --cream-soft: #e3d6be;
+      --muted: #cfc4b4;
+      --crimson: #c2493f;
+      --crimson-dim: rgba(194, 73, 63, 0.42);
+      --crimson-faint: rgba(194, 73, 63, 0.14);
+      --panel-bg: transparent;
+      --card-bg: transparent;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #090707;
+      color: var(--cream);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      -webkit-tap-highlight-color: rgba(194, 73, 63, 0.25);
+    }
+
+    .page {
+      overflow-x: clip;
+    }
+
+    a, button {
+      touch-action: manipulation;
+    }
+
+    /* Fixed full-viewport smooth scroll animation canvas */
+    #canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Foreground content layered directly over the scroll animation */
+    .page {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+    }
+
+    .display-font {
+      font-family: "Anton", "Barlow Condensed", Impact, sans-serif;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-weight: 400;
+      line-height: 0.94;
+      color: var(--cream);
+    }
+
+    .section-heading {
+      font-family: "Anton", "Barlow Condensed", Impact, sans-serif;
+      font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin: 0;
+      line-height: 1;
+    }
+
+    .accent-bar {
+      width: 34px;
+      height: 2px;
+      background: var(--crimson);
+      margin-top: 12px;
+      margin-bottom: 24px;
+    }
+
+    .glass-panel {
+      background: transparent;
+      border: 1px solid var(--crimson-dim);
+    }
+
+    /* ---------------- HERO ---------------- */
+    .hero {
+      min-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 16px;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream-soft);
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .topbar-brand {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .topbar-line {
+      flex: 1;
+      min-width: 24px;
+      height: 1px;
+      background: var(--crimson-dim);
+    }
+
+    .topnav {
+      position: relative;
+      z-index: 101;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topnav a {
+      color: var(--cream-soft);
+      text-decoration: none;
+      font-size: 0.71rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      touch-action: manipulation;
+    }
+
+    .topnav a:hover,
+    .topnav a.active {
+      color: var(--cream);
+      border-color: var(--crimson);
+      background: rgba(194, 73, 63, 0.18);
+    }
+
+    .topnav a.active {
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 8px rgba(194, 73, 63, 0.8);
+    }
+
+    .hero-title {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+      margin: 12px 0 0;
+      font-size: clamp(4.8rem, 16vw, 15.5rem);
+      line-height: 0.92;
+      text-align: center;
+      letter-spacing: 0.015em;
+      color: var(--cream);
+      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.55);
+      user-select: none;
+    }
+
+    .hero-grid {
+      margin-top: auto;
+      padding-top: 36px;
+      display: grid;
+      grid-template-columns: 320px 1fr 380px;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .hero-left,
+    .hero-right {
+      padding: 20px;
+      background: transparent;
+      border: 1px solid rgba(194, 73, 63, 0.34);
+    }
+
+    .hero-kicker {
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--cream);
+      margin: 0 0 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-disciplines {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.71rem;
+      letter-spacing: 0.13em;
+      line-height: 1.75;
+      color: var(--cream-soft);
+      text-transform: uppercase;
+    }
+
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 2.6rem;
+      line-height: 0.7;
+      color: var(--crimson);
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+
+    .hero-quote {
+      margin: 0;
+      font-size: 0.74rem;
+      line-height: 1.55;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .hero-center-space {
+      min-height: 220px;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .hero-role {
+      margin: 6px 0 14px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .hero-bio {
+      margin: 0 0 20px;
+      font-size: 0.81rem;
+      line-height: 1.6;
+      color: var(--cream-soft);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 1px solid var(--crimson-dim);
+      padding-top: 16px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .stat-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--crimson);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--crimson);
+    }
+
+    .stat-value {
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-size: 1.55rem;
+      line-height: 1;
+      color: var(--cream);
+      letter-spacing: 0.03em;
+    }
+
+    .stat-label {
+      font-size: 0.61rem;
+      line-height: 1.3;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ---------------- STATEMENT SECTION (NO BG VISUAL) ---------------- */
+    .statement-section {
+      padding: 44px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .statement-title {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 7.2vw, 6.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      background: linear-gradient(180deg, #ffffff 15%, #efe1c6 58%, #b39b86 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .statement-box {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      max-width: 780px;
+      padding: 18px 24px;
+      border: 1px solid rgba(239, 225, 198, 0.48);
+      background: transparent;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+      cursor: pointer;
+    }
+
+    .statement-box:hover,
+    .statement-box:active {
+      border-color: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    .statement-box p {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.45vw, 1.25rem);
+      line-height: 1.48;
+      font-weight: 400;
+      color: rgba(255, 250, 242, 0.92);
+      letter-spacing: -0.01em;
+    }
+
+    .statement-handle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid var(--crimson);
+    }
+
+    .statement-handle--tl { top: -3.5px; left: -3.5px; }
+    .statement-handle--tr { top: -3.5px; right: -3.5px; }
+    .statement-handle--bl { bottom: -3.5px; left: -3.5px; }
+    .statement-handle--br { bottom: -3.5px; right: -3.5px; }
+
+    /* ---------------- WHAT I DO ---------------- */
+    .what-i-do {
+      padding: 32px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--crimson-dim);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .service-card:hover,
+    .service-card:active {
+      border-color: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    .service-icon {
+      width: 34px;
+      height: 34px;
+      color: var(--crimson);
+      margin-bottom: 4px;
+    }
+
+    .service-title {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .service-desc {
+      margin: 0;
+      font-size: 0.77rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ---------------- EXPERIENCE & PROJECTS ---------------- */
+    .process-work {
+      display: grid;
+      grid-template-columns: 0.92fr 1.35fr;
+    }
+
+    .process-col {
+      padding: 32px;
+      border-right: 1px solid var(--crimson-dim);
+    }
+
+    .process-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 32px 44px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .process-num {
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-size: 1.35rem;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      padding-top: 6px;
+    }
+
+    .process-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(239, 225, 198, 0.35);
+      background: rgba(194, 73, 63, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream);
+      flex-shrink: 0;
+    }
+
+    .process-meta {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    .process-title {
+      margin: 0 0 4px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .process-desc {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .work-col {
+      padding: 32px;
+    }
+
+    .work-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .work-link {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--crimson);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      padding-top: 6px;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .work-link:hover {
+      color: var(--cream);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .work-card:hover,
+    .work-card:active {
+      transform: translateY(-2px);
+    }
+
+    .work-thumb {
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--crimson-dim);
+      background: transparent;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      transition: border-color 0.25s ease;
+    }
+
+    .work-card:hover .work-thumb,
+    .work-card:active .work-thumb {
+      border-color: var(--crimson);
+    }
+
+    .work-title {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .work-tag {
+      margin: 0;
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .work-summary {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Project visual mockups */
+    .mock-panel {
+      width: 100%;
+      height: 100%;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mock-panel--therm,
+    .mock-panel--vent,
+    .mock-panel--excel,
+    .mock-panel--ecg {
+      background: transparent;
+    }
+
+    .mock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .mock-metric {
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-size: 1.8rem;
+      line-height: 1;
+      color: var(--cream);
+      letter-spacing: 0.03em;
+    }
+
+    .mock-pill {
+      font-size: 0.6rem;
+      padding: 3px 7px;
+      border: 1px solid var(--crimson-dim);
+      color: var(--cream);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(194, 73, 63, 0.16);
+    }
+
+    .mock-param-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------------- LAST SECTION 1: TWO-CARD STATS & PROFILE ---------------- */
+    .bento-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .bento-card {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 14px;
+      padding: 32px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .bento-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .bento-dot-ring {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid var(--crimson);
+      display: inline-block;
+    }
+
+    .bento-left-body {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .bento-title {
+      margin: 0 0 12px;
+      font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+    }
+
+    .bento-tagline {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .bento-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .bento-stat-pill {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      background: transparent;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .bento-stat-pill:hover,
+    .bento-stat-pill:active {
+      border-color: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    .bento-stat-num {
+      font-family: "Anton", "Barlow Condensed", sans-serif;
+      font-size: 1.75rem;
+      line-height: 1;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+
+    .bento-stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .bento-right-heading {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .bento-about-text {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: var(--cream-soft);
+      max-width: 520px;
+    }
+
+    .bento-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .bento-tile {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 10px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      background: transparent;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .bento-tile:hover,
+    .bento-tile:active {
+      border-color: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    .bento-tile svg {
+      color: var(--cream);
+    }
+
+    .bento-tile span {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--cream-soft);
+    }
+
+    .bento-meta-foot {
+      font-size: 0.73rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(194, 73, 63, 0.22);
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ---------------- LAST SECTION 2: TWO-LINE NAME + CENTERED IMAGE ---------------- */
+    .finale-hero {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 16px;
+      padding: 32px;
+      background: transparent;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .finale-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--cream-soft);
+    }
+
+    .finale-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .finale-center-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .finale-two-line-name {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 8.2vw, 7.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      background: linear-gradient(180deg, rgba(239, 225, 198, 0.95) 0%, rgba(194, 73, 63, 0.72) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .finale-two-line-name span {
+      display: block;
+    }
+
+    .finale-centered-img-wrap {
+      margin-top: -18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .finale-centered-img {
+      width: min(300px, 76vw);
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--crimson-dim);
+      display: block;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .finale-bottom-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1.1fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .finale-bottom-copy {
+      margin: 0 0 18px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--cream-soft);
+      max-width: 300px;
+    }
+
+    .start-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 7px 8px 7px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--crimson-dim);
+      background: transparent;
+      color: var(--cream);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .start-pill-btn:hover {
+      border-color: var(--crimson);
+      transform: translateY(-1px);
+    }
+
+    .start-pill-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: #090707;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .finale-right-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+      text-align: right;
+    }
+
+    .finale-callout-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .finale-callout-bar {
+      width: 2px;
+      height: 18px;
+      background: var(--crimson);
+      display: inline-block;
+    }
+
+    .finale-callout-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .finale-glow-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--cream-soft);
+    }
+
+    .finale-glow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cream);
+      box-shadow: 0 0 10px rgba(239, 225, 198, 0.9);
+    }
+
+    .finale-contact-card {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: transparent;
+      text-align: left;
+      max-width: 410px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--cream-soft);
+    }
+
+    .finale-contact-card a {
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .finale-contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    .finale-contact-card strong {
+      color: var(--crimson);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ---------------- CERTIFICATES & SKILLS BENTO ROW ---------------- */
+    .bento-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .detail-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(194, 73, 63, 0.2);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--cream-soft);
+    }
+
+    .detail-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .skill-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .skill-box {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 10px;
+      padding: 14px 14px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .skill-box:hover,
+    .skill-box:active {
+      border-color: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    .skill-box-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .skill-box-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    /* ---------------- CLOSING SITE FOOTER ---------------- */
+    .site-footer {
+      border: 1px solid var(--crimson-dim);
+      border-radius: 14px;
+      padding: 28px 32px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .site-footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .footer-col-title {
+      margin: 0 0 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .footer-lead {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--cream-soft);
+      max-width: 440px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--cream-soft);
+    }
+
+    .footer-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--cream);
+      text-decoration: underline;
+    }
+
+    .site-footer-bottom {
+      border-top: 1px solid rgba(194, 73, 63, 0.22);
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .back-top-link {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+    }
+
+    .back-top-link:hover {
+      color: var(--crimson);
+    }
+
+    /* Reveal animation on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-center-space {
+        display: none;
+      }
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .process-work,
+      .bento-stats,
+      .bento-details,
+      .bento-left-body,
+      .finale-bottom-row,
+      .site-footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .process-col {
+        border-right: none;
+        border-bottom: 1px solid var(--crimson-dim);
+      }
+      .finale-right-meta {
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        padding: 16px 14px 16px;
+        gap: 32px;
+      }
+      .hero-grid,
+      .services-grid,
+      .work-grid,
+      .bento-tiles,
+      .skill-matrix {
+        grid-template-columns: 1fr;
+      }
+      .detail-list li {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .what-i-do,
+      .statement-section,
+      .process-col,
+      .work-col,
+      .bento-card,
+      .finale-hero,
+      .site-footer {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <main class="page">
+    <!-- SECTION 1: HERO -->
+    <section class="hero" id="top">
+      <header class="topbar">
+        <a class="topbar-brand" href="index.html">NADHEEM MUHAMMAD A</a>
+        <span class="topbar-line"></span>
+        <nav class="topnav" aria-label="Main navigation">
+          <a class="active" href="index.html">Overview</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#experience">Experience</a>
+          <a href="projects.html">Projects</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#footer-end">Contact</a>
+        </nav>
+        <span class="status-pill">
+          COIMBATORE &middot; OPEN TO ROLES
+          <span class="status-dot" aria-hidden="true"></span>
+        </span>
+      </header>
+
+      <h1 class="display-font hero-title">PORTFOLIO</h1>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h2 class="hero-kicker">BIOMEDICAL / 3D / IOT</h2>
+          <ul class="hero-disciplines">
+            <li>BIOMEDICAL INSTRUMENTATION</li>
+            <li>3D DESIGN &amp; PRINTING</li>
+            <li>EMBEDDED &amp; WEB SYSTEMS</li>
+          </ul>
+          <div class="accent-bar" style="margin-bottom: 10px;"></div>
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <p class="hero-quote">
+            DELIVERING RESULTS THROUGH ADAPTABILITY, ATTENTION TO DETAIL AND A COMMITMENT TO EXCELLENCE IN ENGINEERING SOLUTIONS.
+          </p>
+        </div>
+
+        <!-- Open center channel so the scroll animation portrait remains unobstructed -->
+        <div class="hero-center-space" aria-hidden="true"></div>
+
+        <div class="hero-right">
+          <h2 class="hero-name">NADHEEM<br />MUHAMMAD A</h2>
+          <p class="hero-role">BIOMEDICAL ENGINEER</p>
+          <p class="hero-bio">
+            Accomplished Implant Trainee at MEDSBY Healthcare &amp; Engineering Solutions with expertise in 3D design and printing. Demonstrated adaptability and attention to detail by successfully creating an index finger model.
+          </p>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="6" width="16" height="13" rx="2" />
+                  <path d="M9 6V4h6v2" />
+                </svg>
+              </span>
+              <span class="stat-value">03</span>
+              <span class="stat-label">CLINICAL &amp; MED<br />INTERNSHIPS</span>
+            </div>
+
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                </svg>
+              </span>
+              <span class="stat-value">04</span>
+              <span class="stat-label">ENGINEERING<br />PROJECTS</span>
+            </div>
+
+            <div class="stat-item">
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                </svg>
+              </span>
+              <span class="stat-value">6.9</span>
+              <span class="stat-label">B.E. CGPA<br />DR. N.G.P. ITECH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STATEMENT (BACKGROUND VISUAL REMOVED) -->
+    <section class="statement-section reveal">
+      <h2 class="statement-title">
+        Craft Biomedical<br />
+        Solutions Built<br />
+        With Precision
+      </h2>
+      <a class="statement-box" href="projects.html">
+        <span class="statement-handle statement-handle--tl" aria-hidden="true"></span>
+        <span class="statement-handle statement-handle--tr" aria-hidden="true"></span>
+        <span class="statement-handle statement-handle--bl" aria-hidden="true"></span>
+        <span class="statement-handle statement-handle--br" aria-hidden="true"></span>
+        <p>
+          3D anatomical modeling, clinical biomedical instrumentation, ESP32 IoT telemetry, and deep-learning ECG diagnostics engineered with adaptability and attention to detail.
+        </p>
+      </a>
+    </section>
+
+    <!-- SECTION 3: WHAT I DO -->
+    <section class="glass-panel what-i-do reveal" id="capabilities">
+      <h2 class="section-heading">CORE CAPABILITIES</h2>
+      <div class="accent-bar"></div>
+
+      <div class="services-grid">
+        <a class="service-card" href="projects.html#project-2">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+          <h3 class="service-title">BIOMEDICAL INSTRUMENTATION</h3>
+          <p class="service-desc">Hands-on hospital exposure, respiratory airflow control prototypes, and clinical monitoring systems.</p>
+        </a>
+
+        <a class="service-card" href="#experience">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+          </svg>
+          <h3 class="service-title">3D DESIGN &amp; PRINTING</h3>
+          <p class="service-desc">Implant and anatomical 3D modeling, including developing a 3D index finger model at MEDSBY.</p>
+        </a>
+
+        <a class="service-card" href="projects.html#project-1">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+          </svg>
+          <h3 class="service-title">IOT &amp; EMBEDDED</h3>
+          <p class="service-desc">Sensor interfacing, ESP32 cloud transmission, and Arduino testing for real-time health monitoring.</p>
+        </a>
+
+        <a class="service-card" href="projects.html#project-4">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M7 13h2l1.5-4 2.5 7 1.5-3H17" />
+          </svg>
+          <h3 class="service-title">ECG &amp; DEEP LEARNING</h3>
+          <p class="service-desc">Wavelet denoising, R-peak segmentation, Excel parameter logging, and CNN-LSTM arrhythmia detection.</p>
+        </a>
+
+        <a class="service-card" href="#certificates">
+          <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="4" width="18" height="14" rx="2" />
+            <path d="M8 10l-2 2 2 2M16 10l2 2-2 2M13 9l-2 6" />
+          </svg>
+          <h3 class="service-title">WEB &amp; PYTHON</h3>
+          <p class="service-desc">Building clean web interfaces and biomedical scripts using HTML, CSS, JavaScript, and Python.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERNSHIPS, EDUCATION & FEATURED PROJECTS -->
+    <section class="glass-panel process-work reveal" id="experience">
+      <div class="process-col">
+        <h2 class="section-heading">EXPERIENCE &amp; EDUCATION</h2>
+        <div class="accent-bar"></div>
+
+        <ol class="process-list">
+          <li class="process-item">
+            <span class="process-num">01</span>
+            <span class="process-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+              </svg>
+            </span>
+            <div>
+              <div class="process-meta">IMPLANT TRAINEE &middot; INTERNSHIP</div>
+              <h3 class="process-title">MEDSBY HEALTHCARE &amp; ENGINEERING</h3>
+              <p class="process-desc">Specialized in 3D design and printing; demonstrated attention to detail by creating an index finger model.</p>
+            </div>
+          </li>
+
+          <li class="process-item">
+            <span class="process-num">02</span>
+            <span class="process-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+            <div>
+              <div class="process-meta">CLINICAL INTERNSHIP</div>
+              <h3 class="process-title">KMCH HOSPITAL</h3>
+              <p class="process-desc">Clinical biomedical engineering internship supporting hospital equipment workflows and maintenance.</p>
+            </div>
+          </li>
+
+          <li class="process-item">
+            <span class="process-num">03</span>
+            <span class="process-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path d="M9 12h6M12 9v6" />
+              </svg>
+            </span>
+            <div>
+              <div class="process-meta">HOSPITAL INTERNSHIP</div>
+              <h3 class="process-title">BRJ ORTHO CENTER &amp; MAK HOSPITAL</h3>
+              <p class="process-desc">Hands-on exposure to orthopedic clinical setups and biomedical device operations.</p>
+            </div>
+          </li>
+
+          <li class="process-item">
+            <span class="process-num">04</span>
+            <span class="process-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 2 9 2 12 0v-5" />
+              </svg>
+            </span>
+            <div>
+              <div class="process-meta">2023 &ndash; PRESENT &middot; COIMBATORE</div>
+              <h3 class="process-title">B.E. BIOMEDICAL ENGINEERING</h3>
+              <p class="process-desc">Dr. N.G.P. Institute of Technology &mdash; CGPA: 6.9.</p>
+            </div>
+          </li>
+
+          <li class="process-item">
+            <span class="process-num">05</span>
+            <span class="process-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </span>
+            <div>
+              <div class="process-meta">2020 &ndash; 2023 &middot; TIRUNELVELI</div>
+              <h3 class="process-title">SSLC / HSC</h3>
+              <p class="process-desc">Andrews Matriculation Higher Secondary School.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="work-col" id="projects">
+        <div class="work-header">
+          <div>
+            <h2 class="section-heading">PROJECTS</h2>
+            <div class="accent-bar"></div>
+          </div>
+          <a class="work-link" href="projects.html">Explore all projects &rarr;</a>
+        </div>
+
+        <div class="work-grid">
+          <a class="work-card" href="projects.html#project-1">
+            <div class="work-thumb">
+              <div class="mock-panel mock-panel--therm">
+                <div class="mock-top">
+                  <span>ESP32 CLOUD TELEMETRY</span>
+                  <span class="mock-pill">LIVE</span>
+                </div>
+                <div class="mock-metric">36.8&deg;C</div>
+                <svg width="100%" height="34" viewBox="0 0 220 34" fill="none" aria-hidden="true">
+                  <path d="M0 24 L35 20 L70 22 L105 14 L145 16 L180 9 L220 11" stroke="#c2493f" stroke-width="2" />
+                  <path d="M0 24 L35 20 L70 22 L105 14 L145 16 L180 9 L220 11 L220 34 L0 34 Z" fill="rgba(194, 73, 63, 0.16)" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="work-title">IOT BASED SMART THERMOMETER</h3>
+            <p class="work-tag">ESP32 / SENSORS / CLOUD IOT</p>
+            <p class="work-summary">Remote real-time body temperature monitoring via sensor interfacing, ESP32 transmission, and cloud integration.</p>
+          </a>
+
+          <a class="work-card" href="projects.html#project-2">
+            <div class="work-thumb">
+              <div class="mock-panel mock-panel--vent">
+                <div class="mock-top">
+                  <span>RESPIRATORY SUPPORT</span>
+                  <span class="mock-pill">PROTOTYPE</span>
+                </div>
+                <div class="mock-metric">AIRFLOW CTRL</div>
+                <svg width="100%" height="34" viewBox="0 0 220 34" fill="none" aria-hidden="true">
+                  <path d="M0 28 Q28 4 55 28 T110 28 T165 28 T220 28" stroke="#efe1c6" stroke-width="1.8" opacity="0.8" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="work-title">LOW COST PORTABLE VENTILATOR</h3>
+            <p class="work-tag">BIOMEDICAL INSTRUMENTATION / EMBEDDED</p>
+            <p class="work-summary">Functional emergency respiratory support prototype built for resource-limited settings with airflow control and embedded programming.</p>
+          </a>
+
+          <a class="work-card" href="projects.html#project-3">
+            <div class="work-thumb">
+              <div class="mock-panel mock-panel--excel">
+                <div class="mock-top">
+                  <span>ECG FEATURE EXTRACTION</span>
+                  <span class="mock-pill">EXCEL LOG</span>
+                </div>
+                <div class="mock-param-row">
+                  <span class="mock-pill">HR</span>
+                  <span class="mock-pill">RR</span>
+                  <span class="mock-pill">PR</span>
+                  <span class="mock-pill">QRS</span>
+                  <span class="mock-pill">QT</span>
+                </div>
+                <svg width="100%" height="30" viewBox="0 0 220 30" fill="none" aria-hidden="true">
+                  <path d="M0 18 H34 L42 14 L50 18 H68 L74 24 L82 4 L90 26 L96 18 H120 L130 13 L140 18 H220" stroke="#c2493f" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="work-title">ECG PARAMETER EXTRACTION &amp; EXCEL LOGGING</h3>
+            <p class="work-tag">ECG SIGNAL ANALYSIS / EXCEL</p>
+            <p class="work-summary">Extracts heart rate, RR, PR, QRS, and QT intervals from ECG waveforms to assess heart function and detect abnormalities.</p>
+          </a>
+
+          <a class="work-card" href="projects.html#project-4">
+            <div class="work-thumb">
+              <div class="mock-panel mock-panel--ecg">
+                <div class="mock-top">
+                  <span>WAVELET + CNN-LSTM</span>
+                  <span class="mock-pill">CLASSIFIER</span>
+                </div>
+                <div class="mock-metric">R-PEAK &rarr; ARRHYTHMIA</div>
+                <svg width="100%" height="32" viewBox="0 0 220 32" fill="none" aria-hidden="true">
+                  <path d="M0 20 H25 L32 6 L40 28 L46 20 H85 L92 5 L100 28 L106 20 H150 L157 7 L165 27 L172 20 H220" stroke="#efe1c6" stroke-width="1.6" />
+                  <circle cx="32" cy="6" r="3" fill="#c2493f" />
+                  <circle cx="92" cy="5" r="3" fill="#c2493f" />
+                  <circle cx="157" cy="7" r="3" fill="#c2493f" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="work-title">ADAPTIVE WAVELET &amp; DEEP LEARNING ECG</h3>
+            <p class="work-tag">CNN-LSTM / ARRHYTHMIA CLASSIFICATION</p>
+            <p class="work-summary">Denoises raw ECG via adaptive wavelet transform, segments heartbeats by R-peaks, and classifies normal vs. arrhythmia types.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAST SECTION 1: TWO-CARD BENTO WITH STATS -->
+    <section class="bento-stats reveal">
+      <article class="bento-card">
+        <div class="bento-brand">
+          <span class="bento-dot-ring" aria-hidden="true"></span>
+          <span>Nadheem Muhammad A</span>
+        </div>
+
+        <div class="bento-left-body">
+          <div>
+            <h2 class="bento-title">Biomedical<br />Snapshot</h2>
+            <p class="bento-tagline">
+              One engineer.<br />
+              Clinical, 3D &amp; Embedded Tech.
+            </p>
+          </div>
+
+          <div class="bento-stats-grid">
+            <a class="bento-stat-pill" href="#experience">
+              <span class="bento-stat-num">6.9</span>
+              <span class="bento-stat-label">B.E. CGPA &middot; DR. N.G.P.</span>
+            </a>
+            <a class="bento-stat-pill" href="#experience">
+              <span class="bento-stat-num">03</span>
+              <span class="bento-stat-label">HOSPITAL &amp; MED INTERNSHIPS</span>
+            </a>
+            <a class="bento-stat-pill" href="projects.html">
+              <span class="bento-stat-num">04</span>
+              <span class="bento-stat-label">IOT, ECG &amp; VENT PROJECTS</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card">
+        <h2 class="bento-right-heading">ABOUT PROFILE</h2>
+
+        <p class="bento-about-text">
+          Implant Trainee at MEDSBY Healthcare &amp; Engineering Solutions with expertise in 3D design and printing (index finger model), clinical biomedical instrumentation, ESP32 IoT telemetry, and deep-learning ECG signal analysis.
+        </p>
+
+        <div class="bento-tiles">
+          <div class="bento-tile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            <span>Fast Learner</span>
+          </div>
+          <div class="bento-tile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 2l9 5-9 5-9-5 9-5z" />
+              <path d="M3 12l9 5 9-5M3 17l9 5 9-5" />
+            </svg>
+            <span>3D &amp; Embedded</span>
+          </div>
+          <div class="bento-tile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <span>Detail Oriented</span>
+          </div>
+        </div>
+
+        <div class="bento-meta-foot">
+          <span>Skills: HTML &middot; CSS &middot; JS &middot; Python &middot; 3D Printing &middot; Biomedical Inst.</span>
+          <span>Languages: Tamil &middot; English &middot; Arabic</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- CERTIFICATES, CAMPS & TECHNICAL SKILLS BENTO ROW -->
+    <section class="bento-details reveal" id="certificates">
+      <article class="bento-card">
+        <div>
+          <h2 class="bento-right-heading">CERTIFICATES &amp; CAMPS</h2>
+          <div class="accent-bar" style="margin-bottom: 18px;"></div>
+        </div>
+        <ul class="detail-list">
+          <li>
+            <span><strong>Biopython Certification</strong> &mdash; Issued by IIT Bombay</span>
+            <span class="detail-tag">Certificate</span>
+          </li>
+          <li>
+            <span><strong>Arduino Testing</strong> &mdash; @ Dr. N.G.P. iTECH</span>
+            <span class="detail-tag">Certificate</span>
+          </li>
+          <li>
+            <span><strong>NPTEL Course</strong> &mdash; Nanobiophotonics: Touching Our Daily Life</span>
+            <span class="detail-tag">2024 &ndash; 2025</span>
+          </li>
+          <li>
+            <span><strong>CATC Cum RDC Selection Camp</strong> &mdash; Coimbatore, India</span>
+            <span class="detail-tag">2024 &ndash; 2025</span>
+          </li>
+          <li>
+            <span><strong>Combined Annual Training Camp</strong> &mdash; Tiruppur, India</span>
+            <span class="detail-tag">2025 &ndash; 2026</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="bento-card">
+        <div>
+          <h2 class="bento-right-heading">TECHNICAL SKILLS</h2>
+          <div class="accent-bar" style="margin-bottom: 18px;"></div>
+        </div>
+        <div class="skill-matrix">
+          <div class="skill-box">
+            <span class="skill-box-name">3D Printing</span>
+            <span class="skill-box-sub">3D Design &amp; Implants</span>
+          </div>
+          <div class="skill-box">
+            <span class="skill-box-name">Biomedical Inst.</span>
+            <span class="skill-box-sub">Clinical Hardware</span>
+          </div>
+          <div class="skill-box">
+            <span class="skill-box-name">HTML</span>
+            <span class="skill-box-sub">Semantic Structure</span>
+          </div>
+          <div class="skill-box">
+            <span class="skill-box-name">CSS</span>
+            <span class="skill-box-sub">Responsive Layouts</span>
+          </div>
+          <div class="skill-box">
+            <span class="skill-box-name">JavaScript</span>
+            <span class="skill-box-sub">Interactive UI</span>
+          </div>
+          <div class="skill-box">
+            <span class="skill-box-name">Python</span>
+            <span class="skill-box-sub">Beginner &middot; Biopython</span>
+          </div>
+        </div>
+        <div class="bento-meta-foot">
+          <span>Languages Spoken: Tamil &middot; English &middot; Arabic</span>
+          <span>Dr. N.G.P. Institute of Technology &middot; CGPA 6.9</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- LAST SECTION 2: TWO-LINE NAME & CENTERED IMAGE -->
+    <section class="finale-hero reveal" id="collaborate">
+      <div class="finale-topbar">
+        <span class="finale-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+          </svg>
+          <span>Nadheem</span>
+        </span>
+        <span>Biomedical Portfolio</span>
+      </div>
+
+      <div class="finale-center-stage">
+        <h2 class="finale-two-line-name">
+          <span>Nadheem</span>
+          <span>Muhammad A</span>
+        </h2>
+        <div class="finale-centered-img-wrap">
+          <img
+            class="finale-centered-img"
+            src="./frames-clean/ezgif-frame-150.jpg"
+            alt="Nadheem Muhammad A"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="finale-bottom-row">
+        <div>
+          <p class="finale-bottom-copy">
+            Biomedical engineering solutions built for clinical instrumentation, 3D anatomical modeling, and intelligent health monitoring.
+          </p>
+          <a class="start-pill-btn" href="mailto:nadheem956@gmail.com">
+            <span>Connect</span>
+            <span class="start-pill-circle" aria-hidden="true">&rsaquo;</span>
+          </a>
+        </div>
+
+        <div></div>
+
+        <div class="finale-right-meta">
+          <div class="finale-callout-stat">
+            <span class="finale-callout-bar" aria-hidden="true"></span>
+            <span>03 Internships</span>
+            <span class="finale-callout-sub">Clinical &amp; MedTech</span>
+          </div>
+
+          <div class="finale-glow-line">
+            <span class="finale-glow-dot" aria-hidden="true"></span>
+            <span>Coimbatore, India</span>
+          </div>
+
+          <div class="finale-contact-card">
+            <strong>Direct Contact</strong>
+            <span>
+              <a href="mailto:nadheem956@gmail.com">nadheem956@gmail.com</a> &middot;
+              <a href="tel:+918838095927">+91 8838095927</a>
+            </span>
+            <span>
+              18, Shivashree Garden, Thirukumaran Nagar, Singanallur, Coimbatore-641005
+            </span>
+            <span>
+              <a href="https://www.linkedin.com/in/nadheem-muhammad" target="_blank" rel="noreferrer">linkedin.com/in/nadheem-muhammad</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING FOOTER -->
+    <footer class="site-footer" id="footer-end">
+      <div class="site-footer-grid">
+        <div>
+          <h3 class="footer-col-title">Let's Collaborate</h3>
+          <p class="footer-lead">
+            Open to biomedical engineering internships, 3D healthcare modeling, IoT health device prototyping, and collaborative research projects.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Contact Details</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:nadheem956@gmail.com">nadheem956@gmail.com</a></li>
+            <li><a href="tel:+918838095927">+91 8838095927</a></li>
+            <li><a href="https://www.linkedin.com/in/nadheem-muhammad" target="_blank" rel="noreferrer">linkedin.com/in/nadheem-muhammad</a></li>
+            <li>Singanallur, Coimbatore &ndash; 641005</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#top">Overview</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#experience">Experience &amp; Education</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="#certificates">Certificates &amp; Skills</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <span>&copy; 2026 Nadheem Muhammad A &mdash; Biomedical Engineer Portfolio</span>
+        <a class="back-top-link" href="#top">Back to Top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const FRAME_COUNT = 300;
+      const FRAME_DIR = "./frames-clean";
+      const SMOOTHING = 10;
+
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      const frames = new Array(FRAME_COUNT).fill(null);
+      let viewportWidth = 0;
+      let viewportHeight = 0;
+      let dpr = 1;
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let lastDrawnIndex = -1;
+      let lastTime = performance.now();
+
+      function frameUrl(index) {
+        const num = String(index + 1).padStart(3, "0");
+        return `${FRAME_DIR}/ezgif-frame-${num}.jpg`;
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewportWidth = window.innerWidth;
+        viewportHeight = window.innerHeight;
+
+        canvas.width = Math.round(viewportWidth * dpr);
+        canvas.height = Math.round(viewportHeight * dpr);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+        lastDrawnIndex = -1;
+        drawFrame(Math.round(currentProgress * (FRAME_COUNT - 1)), true);
+      }
+
+      const footerEl = document.getElementById("footer-end");
+
+      function getScrollProgress() {
+        const pageEnd = footerEl
+          ? footerEl.offsetTop + footerEl.offsetHeight + 20
+          : document.documentElement.scrollHeight;
+        const maxScroll = Math.max(0, pageEnd - window.innerHeight);
+        if (maxScroll <= 0) return 0;
+        return Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      }
+
+      function findNearestLoaded(index) {
+        if (frames[index]) return frames[index];
+        for (let offset = 1; offset < FRAME_COUNT; offset++) {
+          if (index - offset >= 0 && frames[index - offset]) return frames[index - offset];
+          if (index + offset < FRAME_COUNT && frames[index + offset]) return frames[index + offset];
+        }
+        return null;
+      }
+
+      function drawImageCover(img) {
+        const imgWidth = img.width || img.naturalWidth;
+        const imgHeight = img.height || img.naturalHeight;
+        if (!imgWidth || !imgHeight) return;
+
+        const scale = Math.max(viewportWidth / imgWidth, viewportHeight / imgHeight);
+        const drawWidth = imgWidth * scale;
+        const drawHeight = imgHeight * scale;
+        const offsetX = (viewportWidth - drawWidth) * 0.5;
+        const offsetY = (viewportHeight - drawHeight) * 0.5;
+
+        ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+      }
+
+      function drawFrame(index, force = false) {
+        const clamped = Math.min(FRAME_COUNT - 1, Math.max(0, index));
+        if (!force && clamped === lastDrawnIndex) return;
+
+        const img = findNearestLoaded(clamped);
+        if (!img) return;
+
+        drawImageCover(img);
+        if (frames[clamped]) {
+          lastDrawnIndex = clamped;
+        }
+      }
+
+      async function loadFrame(index) {
+        const url = frameUrl(index);
+        try {
+          if (typeof createImageBitmap === "function") {
+            const response = await fetch(url);
+            if (!response.ok) return;
+            const blob = await response.blob();
+            frames[index] = await createImageBitmap(blob);
+          } else {
+            const img = new Image();
+            img.src = url;
+            await img.decode();
+            frames[index] = img;
+          }
+        } catch {
+          const img = new Image();
+          img.src = url;
+          img.onload = () => {
+            frames[index] = img;
+            if (index === 0 && lastDrawnIndex === -1) {
+              drawFrame(0, true);
+            }
+          };
+          return;
+        }
+
+        if (index === Math.round(currentProgress * (FRAME_COUNT - 1))) {
+          drawFrame(index, true);
+        }
+      }
+
+      async function preloadAllFrames() {
+        await loadFrame(0);
+        drawFrame(0, true);
+
+        const order = [];
+        const seen = new Set([0]);
+        for (let step = 10; step < FRAME_COUNT; step += 10) {
+          order.push(step);
+          seen.add(step);
+        }
+        for (let i = 1; i < FRAME_COUNT; i++) {
+          if (!seen.has(i)) order.push(i);
+        }
+
+        const CONCURRENCY = 12;
+        let cursor = 0;
+
+        async function worker() {
+          while (cursor < order.length) {
+            const idx = order[cursor++];
+            await loadFrame(idx);
+          }
+        }
+
+        await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+      }
+
+      function tick(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        targetProgress = getScrollProgress();
+        const factor = 1 - Math.exp(-SMOOTHING * dt);
+        currentProgress += (targetProgress - currentProgress) * factor;
+
+        if (Math.abs(targetProgress - currentProgress) < 0.00005) {
+          currentProgress = targetProgress;
+        }
+
+        const frameIndex = Math.round(currentProgress * (FRAME_COUNT - 1));
+        drawFrame(frameIndex);
+
+        requestAnimationFrame(tick);
+      }
+
+      const revealEls = Array.from(document.querySelectorAll(".reveal"));
+
+      function revealInView() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        for (const el of revealEls) {
+          if (el.classList.contains("visible")) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh + 40 && rect.bottom > -40) {
+            el.classList.add("visible");
+          }
+        }
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.01, rootMargin: "40px 0px" }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("visible"));
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          const targetId = href ? href.slice(1) : "";
+          const target = targetId ? document.getElementById(targetId) : null;
+          if (!target) return;
+          e.preventDefault();
+          target.classList.add("visible");
+          target.querySelectorAll(".reveal").forEach((child) => child.classList.add("visible"));
+          const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 16);
+          window.scrollTo({ top, behavior: "smooth" });
+          history.replaceState(null, "", href);
+          setTimeout(revealInView, 150);
+          setTimeout(revealInView, 450);
+        });
+      });
+
+      window.addEventListener("scroll", revealInView, { passive: true });
+      window.addEventListener("hashchange", revealInView, { passive: true });
+      window.addEventListener("resize", () => {
+        resize();
+        revealInView();
+      }, { passive: true });
+
+      resize();
+      revealInView();
+      preloadAllFrames();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
